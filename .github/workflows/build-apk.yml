@@ -19,7 +19,9 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      # The Android SDK is preinstalled on GitHub's ubuntu runners (ANDROID_HOME).
+      - name: Android SDK info
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms" | tail -5
 
       - uses: gradle/actions/setup-gradle@v4
         with:
