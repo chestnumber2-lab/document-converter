@@ -1,0 +1,11 @@
+Third-party libraries bundled in this folder (all permissive open-source licences):
+
+pdf.js (pdfjs-dist 6.5)        Apache-2.0   https://github.com/mozilla/pdf.js
+pdf-lib 1.17                   MIT          https://github.com/Hopding/pdf-lib
+Tesseract.js 7 + core 7        Apache-2.0   https://github.com/naptha/tesseract.js
+Tesseract language data        Apache-2.0   https://github.com/tesseract-ocr/tessdata (eng, hin, best_int)
+docx 9                         MIT          https://github.com/dolanmiu/docx
+docx-preview 0.4               Apache-2.0   https://github.com/VolodymyrBaydalka/docxjs
+ExcelJS 4.4                    MIT          https://github.com/exceljs/exceljs
+SheetJS Community 0.18         Apache-2.0   https://sheetjs.com
+JSZip 3.10                     MIT (or GPLv3) https://github.com/Stuk/jszip

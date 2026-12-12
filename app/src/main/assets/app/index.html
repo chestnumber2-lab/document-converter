@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocConvert – PDF, Word, Excel &amp; image converter in your browser</title>
+<meta name="description" content="Free private converter: PDF to Word, Word to PDF, image to Word with OCR, Excel to Word, extract PDF pages. Runs in your browser – files are never uploaded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f4e79'/><path d='M9 7h10l5 5v13H9z' fill='white'/><path d='M12 18h9M12 21h9M12 15h6' stroke='%231f4e79' stroke-width='1.6'/></svg>">
+<style>
+:root{
+  --ink:#16202c; --muted:#5b6878; --line:#dfe4ea; --bg:#f4f6f9; --card:#fff;
+  --brand:#1f4e79; --brand-2:#2f6fab; --accent:#e8f0f9; --ok:#1d7a46; --err:#b3261e;
+  --r:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Nirmala UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--brand);color:#fff;padding:18px 24px}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:600;letter-spacing:.2px}
+header p{margin:0;opacity:.8;font-size:13px}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:20px}
+.wrap{max-width:1120px;margin:0 auto}
+main{padding:22px 24px 60px}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.group h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:16px 4px 8px}
+.group:first-child h2{margin-top:0}
+.tool{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);
+  padding:10px 12px;border-radius:10px;margin-bottom:6px;cursor:pointer;font:inherit;color:inherit;transition:.12s}
+.tool:hover{border-color:var(--brand-2)}
+.tool.active{border-color:var(--brand);background:var(--accent);box-shadow:inset 3px 0 0 var(--brand)}
+.tool .ic{font-size:20px;width:28px;text-align:center}
+.tool b{display:block;font-weight:600;font-size:14.5px}
+.tool small{color:var(--muted);font-size:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:sticky;top:14px}
+.panel h2{margin:0 0 4px;font-size:21px}
+.panel .desc{color:var(--muted);margin:0 0 16px}
+.drop{border:2px dashed #b8c4d2;border-radius:var(--r);padding:30px 16px;text-align:center;cursor:pointer;transition:.15s;background:#fafbfd}
+.drop.over{border-color:var(--brand);background:var(--accent)}
+.drop strong{display:block;font-size:16px;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:13px}
+.files{list-style:none;padding:0;margin:14px 0 0}
+.files li{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;font-size:14px}
+.files li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files li .sz{color:var(--muted);font-size:12px}
+.files button{border:0;background:#eef1f5;border-radius:6px;width:28px;height:26px;cursor:pointer;font-size:13px}
+.files button:hover{background:#dde3ea}
+.opts{display:grid;gap:10px;margin:16px 0 0}
+.opts label{display:flex;gap:8px;align-items:center;font-size:14px}
+.opts .row{display:grid;gap:4px}
+.opts .row span{font-size:13px;color:var(--muted)}
+select,input[type=text],input[type=password]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand)}
+.go{margin-top:18px;width:100%;padding:13px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:600 16px inherit;font-family:inherit;cursor:pointer}
+.go:disabled{background:#9aabbd;cursor:not-allowed}
+.go:not(:disabled):hover{background:var(--brand-2)}
+.status{margin-top:14px;font-size:14px;min-height:22px}
+.bar{height:6px;background:#e7ebf0;border-radius:6px;overflow:hidden;margin-top:8px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+.bar.indet i{width:35%;animation:slide 1.1s infinite ease-in-out}
+@keyframes slide{0%{margin-left:-35%}100%{margin-left:100%}}
+.ok{color:var(--ok)} .err{color:var(--err)}
+.result{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:#eaf6ef;border:1px solid #bfe3cd}
+.result a{color:var(--ok);font-weight:600}
+.history{margin-top:22px}
+.history h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.history a{display:block;font-size:13.5px;color:var(--brand);padding:3px 0;text-decoration:none}
+.history a:hover{text-decoration:underline}
+.tip{margin-top:18px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+.muted{color:var(--muted)}
+.openbtn{margin-left:8px;border:0;border-radius:8px;background:var(--ok);color:#fff;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer}
+.privacy{display:flex;gap:10px;align-items:flex-start;background:#eef6ee;border:1px solid #cfe6cf;border-radius:10px;padding:10px 12px;font-size:13px;color:#24543a;margin-bottom:16px}
+noscript{display:block;padding:20px;text-align:center}
+@media (max-width:860px){
+  main{padding:14px 12px 40px}
+  .group{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .group h2{grid-column:1/-1;margin:10px 2px 2px}
+  .tool{margin:0;padding:9px 10px;gap:8px}
+  .tool small{display:none}
+  .tool b{font-size:13.5px}
+  .panel{position:static;padding:16px}
+  header{padding:14px 16px}
+  .badge{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff" fill-opacity=".15"/><path d="M9 7h10l5 5v13H9z" fill="#fff"/><path d="M12 18h9M12 21h9M12 15h6" stroke="#1f4e79" stroke-width="1.6"/></svg>
+  <div><h1>DocConvert</h1><p>PDF · Word · Excel · Image converter with OCR</p></div>
+  <span class="badge">🔒 Works offline – files never leave this device</span>
+</div></header>
+<noscript>DocConvert needs JavaScript enabled.</noscript>
+<main class="wrap">
+<div class="layout">
+  <nav id="toolnav"></nav>
+  <section class="panel" id="panel">
+    <div class="privacy">🔒<span>Your files stay on this device. All conversion happens on this device; nothing is sent anywhere.</span></div>
+    <h2 id="tname"></h2>
+    <p class="desc" id="tdesc"></p>
+    <div class="drop" id="drop" tabindex="0">
+      <strong>Drop files here or click to choose</strong>
+      <span id="accept"></span>
+      <input type="file" id="picker" hidden multiple>
+    </div>
+    <ul class="files" id="files"></ul>
+    <div class="opts" id="opts"></div>
+    <button class="go" id="go" disabled>Convert</button>
+    <div class="bar" id="bar"><i></i></div>
+    <div class="status" id="status"></div>
+    <div class="result" id="result"></div>
+    <div class="history" id="history" hidden><h3>This session</h3><div id="hlist"></div></div>
+    <div class="tip">Tips: OCR works best on straight, well-lit scans (200–300 dpi). Ruled (bordered) tables are rebuilt cell-by-cell. The first OCR run downloads the language data once (≈3 MB English, 1.4 MB Hindi); after that it is cached. Large or many-page OCR jobs are faster on a PC than on a phone.</div>
+  </section>
+</div>
+</main>
+<footer>DocConvert · open-source libraries: pdf.js, pdf-lib, Tesseract.js, docx, ExcelJS, SheetJS, docx-preview, JSZip</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 108dp adaptive-icon canvas; artwork kept inside the central 66dp safe zone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- page with folded corner -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M38,30 L62,30 L72,40 L72,78 L38,78 Z" />
+    <path android:fillColor="#C9D8EA"
+        android:pathData="M62,30 L62,40 L72,40 Z" />
+    <!-- text lines -->
+    <path android:fillColor="#1F4E79" android:pathData="M44,48 L66,48 L66,51 L44,51 Z" />
+    <path android:fillColor="#1F4E79" android:pathData="M44,55 L66,55 L66,58 L44,58 Z" />
+    <path android:fillColor="#1F4E79" android:pathData="M44,62 L58,62 L58,65 L44,65 Z" />
+    <!-- convert arrow badge -->
+    <path android:fillColor="#2F9E5B"
+        android:pathData="M70,62 a10,10 0 1,0 0.01,0 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M64,71 L72,71 L72,67 L78,73 L72,79 L72,75 L64,75 Z" />
+</vector>
