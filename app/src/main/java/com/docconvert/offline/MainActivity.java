@@ -201,7 +201,15 @@ public class MainActivity extends Activity {
         public WebResourceResponse handle(@NonNull String path) {
             if (path.contains("..")) return null;
             try {
-                InputStream in = ctx.getAssets().open(path);
+                InputStream in;
+                try {
+                    in = ctx.getAssets().open(path);
+                } catch (IOException notFound) {
+                    // Android's packager unzips "*.gz" assets and drops the extension
+                    // (eng.traineddata.gz -> eng.traineddata). Tesseract accepts either form.
+                    if (!path.endsWith(".gz")) throw notFound;
+                    in = ctx.getAssets().open(path.substring(0, path.length() - 3));
+                }
                 String mime = mimeFor(path);
                 String enc = mime.startsWith("text/") || mime.equals("application/json") ? "utf-8" : null;
                 WebResourceResponse r = new WebResourceResponse(mime, enc, in);
